@@ -7,8 +7,11 @@ document.querySelectorAll('.dropdown-btn').forEach(element => {
     });
 });
 
-navItem.forEach(element => {
-    if (window.innerWidth >= 992) {
+// Use media query matching to avoid layout reads.
+const desktopMediaQuery = window.matchMedia('(min-width: 992px)');
+
+if (desktopMediaQuery.matches) {
+    navItem.forEach(element => {
         element.addEventListener('mouseover', (event) => {
             element.querySelector('.dropdown-menu')?.classList.add('show');
             element.querySelector('.nav-link').classList.add('hover');
@@ -20,18 +23,5 @@ navItem.forEach(element => {
             element.querySelector('.nav-link').classList.remove('hover');
             active?.classList.add('active');
         });
-    }
-});
-
-window.addEventListener('scroll', () => {
-    let img = document.querySelector('#logo');
-    let nav = document.querySelector('.navbar');
-
-    if (window.scrollY > 30) {
-        img.classList.add('scale-img');
-        nav.classList.add('scale-nav');
-    } else {
-        img.classList.remove('scale-img');
-        nav.classList.remove('scale-nav');
-    }
-});
+    });
+}
